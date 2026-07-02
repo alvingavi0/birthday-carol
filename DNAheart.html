@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Happy Birthday, Carol Sure</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Inter:wght@300;400;500;600;700&family=Cormorant+Garamond:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="loader" id="loader" aria-live="polite">
+    <div class="loader__heart">♡</div>
+    <div class="loader__text" id="loaderText">Preparing something beautiful...</div>
+    <div class="loader__bar"><span></span></div>
+    <div class="loader__particles" aria-hidden="true"></div>
+  </div>
+  <div class="glow-orb" id="glowOrb" aria-hidden="true"></div>
+  <div class="floating-clock" id="floatingClock">
+    <p id="clockTime">--:--</p>
+    <p id="clockDate">--</p>
+    <p class="clock-badge">Happy Birthday Carol ❤️</p>
+  </div>
+  <nav class="floating-dock" aria-label="Quick navigation">
+    <a href="#hero">Home</a>
+    <a href="#gallery">Gallery</a>
+    <a href="#letter">Letter</a>
+    <a href="#music">Music</a>
+    <a href="#cake">Cake</a>
+    <a href="#gift">Gift</a>
+    <a href="#wishes">Memories</a>
+    <a href="#hero">Top</a>
+  </nav>
+  <div class="compliment-bubble" id="complimentBubble"></div>
+  <div class="toast-stack" id="toastStack"></div>
+  <div class="emoji-layer" id="emojiLayer"></div>
+  <div class="confetti-layer" id="confettiLayer"></div>
+  <canvas id="heart"></canvas>
+
+  <div class="ambient ambient-1"></div>
+  <div class="ambient ambient-2"></div>
+  <div class="ambient ambient-3"></div>
+  <div class="cursor-dot" id="cursor-dot"></div>
+  <div class="cursor-layer" aria-hidden="true"></div>
+
+  <main class="site-shell">
+    <section class="hero section" id="hero">
+      <div class="hero__content">
+        <p class="eyebrow">A dreamy celebration for Carol Sure</p>
+        <h1>Happy Birthday</h1>
+        <div class="hero__name">
+          <span class="typed-name" data-text="Carol Sure"></span>
+        </div>
+        <p class="hero__subtitle">
+          Today is all about celebrating the amazing person you are. May your smile shine brighter than every star in the sky.
+        </p>
+        <p class="hero__greeting" id="greetingText"></p>
+        <div class="hero__quote">
+          <p id="quoteText">A beautiful birthday begins with a beautiful heart.</p>
+        </div>
+        <a class="btn pulse" href="#letter">Open My Surprise ❤️</a>
+        <div class="hero__badges">
+          <span>Luxury</span>
+          <span>Glow</span>
+          <span>Love</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="letter">
+      <div class="section-card letter-card">
+        <div class="section-heading">
+          <p class="eyebrow">A personal note</p>
+          <h2>My love letter to you</h2>
+        </div>
+        <button class="envelope" id="envelope" aria-label="Open birthday letter">
+          <div class="envelope__back"></div>
+          <div class="envelope__flap"></div>
+          <div class="letter">
+            <p class="letter__greeting">Dear Carol Sure,</p>
+            <p>On this beautiful day, I want you to know how deeply you are cherished. Your smile, your grace, and your warmth make every moment brighter. May your heart be filled with joy, your days with laughter, and your dreams with endless magic.</p>
+            <p>Thank you for being the kind of person who makes life feel more tender, more beautiful, and more unforgettable. Today and always, you deserve the very best.</p>
+            <p class="letter__signoff">With all my love,<br />Your forever admirer</p>
+          </div>
+        </button>
+      </div>
+    </section>
+
+    <section class="section" id="music">
+      <div class="player-card">
+        <div class="section-heading">
+          <p class="eyebrow">A soft soundtrack</p>
+          <h2>Birthday melody</h2>
+          <p class="section-subtitle">Every beautiful memory deserves a beautiful soundtrack. These songs are dedicated to Carol Sure on her special day.</p>
+        </div>
+
+        <div class="music-hero">
+          <div class="music-hero__art">
+            <div class="album-cover album-cover--large" id="albumCover">♥</div>
+            <div class="visualizer visualizer--ring" id="visualizer" aria-hidden="true">
+              <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+            </div>
+          </div>
+
+          <div class="music-hero__panel">
+            <div class="now-playing">Now Playing</div>
+            <h3 id="currentTrackTitle">Happy Birthday (Piano Version)</h3>
+            <p id="currentTrackArtist">Carol's Birthday Mix</p>
+            <div class="player-controls">
+              <button class="control-btn" id="prevBtn" type="button" aria-label="Previous track">⏮</button>
+              <button class="player__button player__button--large" id="playToggle" type="button" aria-label="Play music">▶</button>
+              <button class="control-btn" id="nextBtn" type="button" aria-label="Next track">⏭</button>
+            </div>
+            <div class="player__progress player__progress--large" aria-hidden="true">
+              <span id="progressFill"></span>
+            </div>
+            <div class="player-meta-row">
+              <span id="currentTime">0:00</span>
+              <span id="totalTime">0:00</span>
+            </div>
+            <div class="player-actions">
+              <label class="player__volume" for="volumeControl">
+                <span>Volume</span>
+                <input id="volumeControl" type="range" min="0" max="1" step="0.01" value="0.55" />
+              </label>
+              <div class="player-icons">
+                <button class="mini-btn" id="repeatBtn" type="button" aria-label="Repeat">↻</button>
+                <button class="mini-btn" id="shuffleBtn" type="button" aria-label="Shuffle">⇄</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="playlist-grid" id="playlist"></div>
+
+        <div class="lyrics-card">
+          <button class="lyrics-toggle" id="lyricsToggle" type="button">Show lyrics ✨</button>
+          <div class="lyrics-panel" id="lyricsPanel">
+            <p>Every little beat says you are loved.</p>
+            <p>Every soft note carries a wish for your heart.</p>
+            <p>May this day bloom brighter than ever before.</p>
+            <p>And may your smile shine like a thousand stars.</p>
+          </div>
+        </div>
+
+        <audio id="birthday-music" preload="metadata" loop>
+          <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg" />
+        </audio>
+      </div>
+    </section>
+
+    <section class="section" id="gallery">
+      <div class="section-card gallery-card-section">
+        <div class="section-heading">
+          <p class="eyebrow">Memories in bloom</p>
+          <h2>Sweet moments</h2>
+        </div>
+        <div class="gallery-grid">
+          <article class="gallery-card" data-image="https://images.unsplash.com/photo-1522673607200-164d1b6ce486?auto=format&fit=crop&w=900&q=80" data-caption="Golden laughter">
+            <img src="https://images.unsplash.com/photo-1522673607200-164d1b6ce486?auto=format&fit=crop&w=900&q=80" alt="A golden moment" />
+            <figcaption>Golden laughter</figcaption>
+          </article>
+          <article class="gallery-card" data-image="https://images.unsplash.com/photo-1511285560929-80b456fea0bc?auto=format&fit=crop&w=900&q=80" data-caption="A gentle glow">
+            <img src="https://images.unsplash.com/photo-1511285560929-80b456fea0bc?auto=format&fit=crop&w=900&q=80" alt="A dreamy portrait" />
+            <figcaption>A gentle glow</figcaption>
+          </article>
+          <article class="gallery-card" data-image="https://images.unsplash.com/photo-1524504388940-b1c1722653e1?auto=format&fit=crop&w=900&q=80" data-caption="Forever in focus">
+            <img src="https://images.unsplash.com/photo-1524504388940-b1c1722653e1?auto=format&fit=crop&w=900&q=80" alt="A beautiful smile" />
+            <figcaption>Forever in focus</figcaption>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="wishes">
+      <div class="section-card wishes-card">
+        <div class="section-heading">
+          <p class="eyebrow">Warm wishes</p>
+          <h2>Birthday wishes for Carol</h2>
+        </div>
+        <div class="stats-grid">
+          <article class="stat-card">
+            <strong class="stat-value" data-target="365">0</strong>
+            <span>Days of Smiles</span>
+          </article>
+          <article class="stat-card">
+            <strong class="stat-value" data-target="999" data-symbol="∞">0</strong>
+            <span>Beautiful Memories</span>
+          </article>
+          <article class="stat-card">
+            <strong class="stat-value" data-target="1000000">0</strong>
+            <span>Reasons to Smile</span>
+          </article>
+          <article class="stat-card">
+            <strong class="stat-value" data-target="1" data-label="Forever">Forever</strong>
+            <span>Friends ❤️</span>
+          </article>
+        </div>
+        <div class="wish-grid">
+          <article class="glass-card">
+            <h3>May your heart be light</h3>
+            <p>May every day bring you softness, laughter, and all the sweet things you deserve.</p>
+          </article>
+          <article class="glass-card">
+            <h3>May love surround you</h3>
+            <p>Let today hold extra joy and tomorrow feel even more magical.</p>
+          </article>
+          <article class="glass-card">
+            <h3>May your dreams bloom</h3>
+            <p>Every wish you make today is a little spark of wonder waiting to come true.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="reasons">
+      <div class="section-card reasons-card">
+        <div class="section-heading">
+          <p class="eyebrow">Why you shine</p>
+          <h2>Reasons you are amazing</h2>
+        </div>
+        <div class="flip-grid">
+          <div class="flip-card">
+            <div class="flip-card__inner">
+              <div class="flip-card__face flip-card__front">Your smile lights up every room.</div>
+              <div class="flip-card__face flip-card__back">A radiant glow that makes the world feel warmer.</div>
+            </div>
+          </div>
+          <div class="flip-card">
+            <div class="flip-card__inner">
+              <div class="flip-card__face flip-card__front">Your kindness inspires everyone.</div>
+              <div class="flip-card__face flip-card__back">Gentle, generous, and unforgettable in the best way.</div>
+            </div>
+          </div>
+          <div class="flip-card">
+            <div class="flip-card__inner">
+              <div class="flip-card__face flip-card__front">You deserve endless happiness.</div>
+              <div class="flip-card__face flip-card__back">Today the world celebrates your beautiful heart.</div>
+            </div>
+          </div>
+          <div class="flip-card">
+            <div class="flip-card__inner">
+              <div class="flip-card__face flip-card__front">You make life more beautiful.</div>
+              <div class="flip-card__face flip-card__back">Every moment feels softer and brighter with you in it.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="cake">
+      <div class="section-card cake-card">
+        <div class="section-heading">
+          <p class="eyebrow">A sweet moment</p>
+          <h2>Blow out the candles</h2>
+        </div>
+        <div class="cake" id="cakeScene">
+          <div class="cake__base"></div>
+          <div class="cake__middle"></div>
+          <div class="cake__top"></div>
+          <button class="candle candle-1" type="button" aria-label="Blow candle"></button>
+          <button class="candle candle-2" type="button" aria-label="Blow candle"></button>
+          <button class="candle candle-3" type="button" aria-label="Blow candle"></button>
+          <button class="candle candle-4" type="button" aria-label="Blow candle"></button>
+          <div class="smoke"></div>
+          <div class="confetti"></div>
+          <div class="fireworks"></div>
+          <div class="cake__message">Happy Birthday Carol Sure ❤️</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="gift">
+      <div class="section-card gift-card">
+        <div class="section-heading">
+          <p class="eyebrow">A little treasure</p>
+          <h2>Open your gift</h2>
+        </div>
+        <button class="gift-box" id="giftBox" type="button" aria-label="Open gift box">
+          <div class="gift-box__lid"></div>
+          <div class="gift-box__base"></div>
+          <div class="gift-box__bow"></div>
+        </button>
+        <p class="gift-reveal">This surprise was made with love just for you, Carol Sure.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>Made with ❤️</p>
+    <p>Especially for Carol Sure</p>
+    <p>Happy Birthday</p>
+    <p>Created by Alvin Gavio, your lovely bestie</p>
+  </footer>
+
+  <div class="lightbox" id="lightbox" role="dialog" aria-label="Image preview">
+    <img src="" alt="" />
+  </div>
+
+  <div class="mini-player" id="miniPlayer" aria-label="Mini player">
+    <div class="mini-player__art">♥</div>
+    <div class="mini-player__meta">
+      <strong id="miniTitle">Happy Birthday (Piano Version)</strong>
+      <span id="miniArtist">Carol's Birthday Mix</span>
+    </div>
+    <button class="mini-player__button" id="miniPlayToggle" type="button">▶</button>
+    <div class="mini-player__bar"><span id="miniProgress"></span></div>
+  </div>
+
+  <script src="./script.js"></script>
+</body>
+</html>
